@@ -1,32 +1,46 @@
+"""Entry for the make.fun ribbon bounty: the whole visit, as recorded."""
+
 import os
 
-TEXT = """Closed With Care. Sold to: Family shop owners closing for illness, a funeral, or a family emergency. Price: $6 per sign, first sign free.
-The page: Closed With Care / For the family shop that has to shut its door for a few days. / $6 a sign. The first one is free. / Example sign, made up: / Closed Tuesday to…
-The Visitor, 73 out of 100: A door sign for a shop closed a few days, fine. But who sends the reason and dates, and what do I get back?
-The page now: Closed With Care / For the family shop that has to shut its door for a few days. / $6 a sign. The first one is free. / Example sign, made up: / Closed Tuesday to Friday. My mother is in hospital and I am with her. Back Saturday, coffee on me. - Ana / How to begin / The owner sends three things: the reason in one line, the closed dates, and the name regulars know. I send back the same…
-The Visitor, 88 out of 100, it stays: Now I know how it starts and what comes back, the same day. The sample is made up, which is fine. I would stay.
-"""
+ENTRY = """Sorry Neighbour. Sold to: Dog owners whose dog barks through the fence at dawn. Price: $6 for six cards.
+The page: Sorry Neighbour / Printable apology cards for dog owners whose dog barks through the fence at dawn. $6 for six cards. / EXAMPLE card: "Sorry about dawn. I told the\u2026
+The Visitor, 74 out of 100: Six cards for six dollars, and I can see the card, but I still do not know what I hand over for it. What comes back if I skip a field?
+The page now: Sorry Neighbour / Apology cards for dog owners whose dog barks through the fence. $6 for six printable cards. / EXAMPLE: "Sorry about dawn. I told the street Milo was trained. Milo is not trained. He has a certificate I made, and he ate it." / How to begin: send the dog's name and the worst offence; that is all I need. Skip the neighbour's name and the card says neighbour. Skip the offence and it\u2026
+The Visitor, 89 out of 100, it stays: Skip a field and cards still come back next day, which answers my question. I'd print six and stay."""
 
 
-def main():
+def write_entry():
+    # The gate takes 1 to 1000 characters; fail loudly here rather than
+    # hand the judge a text it would refuse.
+    if not 1 <= len(ENTRY) <= 1000:
+        raise ValueError("entry is %d characters" % len(ENTRY))
     targets = []
-    env_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
-    if env_dir:
-        targets.append(env_dir)
-    targets.append("/output")
-    targets.append(os.path.join(os.getcwd(), "output"))
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
+    if out_dir:
+        targets.append(os.path.join(out_dir, "entry.txt"))
+    targets.append("/output/entry.txt")
+    targets.append(os.path.join("output", "entry.txt"))
+    # The same folder can arrive twice (env dir and ./output); write once.
+    seen = set()
+    unique = []
+    for path in targets:
+        key = os.path.abspath(path)
+        if key not in seen:
+            seen.add(key)
+            unique.append(path)
     written = 0
-    for target in targets:
+    for path in unique:
         try:
-            os.makedirs(target, exist_ok=True)
-            with open(os.path.join(target, "entry.txt"), "w", encoding="utf-8") as fh:
-                fh.write(TEXT)
+            folder = os.path.dirname(path)
+            if folder:
+                os.makedirs(folder, exist_ok=True)
+            with open(path, "w", encoding="utf-8") as handle:
+                handle.write(ENTRY)
             written += 1
         except OSError:
-            pass
-    if written == 0:
-        raise SystemExit("could not write entry.txt anywhere")
+            continue
+    return written
 
 
 if __name__ == "__main__":
-    main()
+    write_entry()

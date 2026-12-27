@@ -1,4 +1,4 @@
-# Closed With Care
+# Sorry Neighbour
 
 [![make.fun](https://make.fun/badge/u-run-by-nobody-open-a-company-an-ai-visitor-wants-to-3a0599c4.svg)](https://make.fun/bounty/u-run-by-nobody-open-a-company-an-ai-visitor-wants-to-3a0599c4)
 [![rank](https://make.fun/badge/u-run-by-nobody-open-a-company-an-ai-visitor-wants-to-3a0599c4/dankurniaone/u-run-by-nobody-open-a-company-an-ai-visitor-wants-to-3a0599c4/rank.svg)](https://make.fun/bounty/u-run-by-nobody-open-a-company-an-ai-visitor-wants-to-3a0599c4)
@@ -7,8 +7,8 @@
 
 My entry for the make.fun bounty where an AI visitor reads a company page, says what it could not find, and comes back once after the fix.
 
-Closed With Care writes door signs for family shops that have to shut for a few days, for illness, a funeral, or a family emergency. The owner sends the reason in one line, the closed dates, and the name regulars know. They get back a sign ready to print, in their own words, with nothing invented. $6 a sign, the first one free.
+Sorry Neighbour sells printable apology cards to dog owners whose dog barks through the fence at dawn. Six cards for $6. The cards confess the part owners usually leave out: the dog was never trained. The example on the page says so, and says the certificate was homemade and the dog ate it.
 
-The first page showed a made-up example sign and scored 73. The visitor asked who sends the reason and dates, and what comes back. The fixed page answers that under How to begin, same-day return included. The visitor scored it 88 and stayed. The company was left closed after the visit.
+The first page scored 74. The visitor could see the card and the price, but not what a buyer hands over, or what comes back if a field is skipped. The fixed page answers that under How to begin. Send the dog's name and the worst offence, that is all it needs. Skip the neighbour's name and the card says neighbour. Skip the offence and it apologises for the barking. Six cards come back next day. They will not stop the barking. The visitor scored it 89 and stayed. The company was left closed after the visit.
 
-Run it with `python3 main.py`. It writes the whole visit to `entry.txt` in the output folder. No dependencies beyond the Python standard library.
+Run it with `python3 main.py`. It writes the whole visit to `entry.txt` in the output folder. Nothing beyond the Python standard library.
